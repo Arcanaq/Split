@@ -10,7 +10,7 @@ import org.apache.logging.log4j.Logger;
 
 @Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION)
 public class Main {
-    @SidedProxy(clientSide = "com.arcana.split.client.ClientProxy")
+    @SidedProxy(clientSide = "com.arcana.split.client.ClientProxy", serverSide = "com.arcana.split.server.ServerProxy")
     public static CommonProxy proxy;
     public static final Logger LOGGER = LogManager.getLogger(Tags.MOD_NAME);
 

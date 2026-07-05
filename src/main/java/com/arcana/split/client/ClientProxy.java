@@ -11,6 +11,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void init(FMLInitializationEvent e){
+        super.init(e);
         keybinds[0] = new KeyBinding("split.bind.master", Keyboard.KEY_X, "key.categories.inventory") ;
         ClientRegistry.registerKeyBinding(keybinds[0]);
     }

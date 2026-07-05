@@ -1,5 +1,7 @@
 package com.arcana.split.client;
 
+import com.arcana.split.network.PacketHandler;
+import com.arcana.split.network.PacketSplit;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.init.SoundEvents;
@@ -44,12 +46,7 @@ public class Selection {
         if (selected.isEmpty()) return;
         Minecraft mc = Minecraft.getMinecraft();
         EntityPlayerSP plr = mc.player;
-        World world = plr.world;
-        ItemStack stack = plr.getHeldItem(EnumHand.MAIN_HAND);
-        for (BlockPos pos : selected){
-            // temporary cuz we want to put stuff in here not brea k it cxxjusgdjfdsk go slkeep
-            world.destroyBlock(pos, true);
-        }
+        PacketHandler.CHANNEL.sendToServer(new PacketSplit(selected));
         selected.clear();
         plr.playSound(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1f);
     }

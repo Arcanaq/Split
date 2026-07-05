@@ -11,7 +11,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 @Mod.EventBusSubscriber(value = Side.CLIENT, modid = Tags.MOD_ID)
-public class ClientEventBus {
+public class ClientEventHandler {
 
     @SubscribeEvent
     public static void onInput(InputEvent.KeyInputEvent e){
