@@ -1,6 +1,7 @@
 package com.arcana.split.client;
 
 import com.arcana.split.Tags;
+import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -31,6 +32,13 @@ public class ClientEventHandler {
 
     @SubscribeEvent
     public static void onRender(RenderWorldLastEvent e){
-        Render.render();
+        Render.renderTileOverlays(e);
+    }
+
+    @SubscribeEvent
+    public static void onRenderUI(RenderGameOverlayEvent.Post e){
+        if (e.getType() == RenderGameOverlayEvent.ElementType.TEXT){
+            Render.renderHud(e);
+        }
     }
 }
