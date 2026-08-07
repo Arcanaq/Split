@@ -7,12 +7,11 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import org.lwjgl.input.Keyboard;
 
 public class ClientProxy extends CommonProxy {
-    public static KeyBinding[] keybinds = new KeyBinding[2];
+    public static KeyBinding bind = new KeyBinding("split.bind.master", Keyboard.KEY_X, "key.categories.inventory");
 
     @Override
     public void init(FMLInitializationEvent e){
         super.init(e);
-        keybinds[0] = new KeyBinding("split.bind.master", Keyboard.KEY_X, "key.categories.inventory") ;
-        ClientRegistry.registerKeyBinding(keybinds[0]);
+        ClientRegistry.registerKeyBinding(bind);
     }
 }
