@@ -58,13 +58,13 @@ public class Render {
         if (held.isEmpty()){
             fontRenderer.drawStringWithShadow("Extracting from " + Selection.selected.size() + ((Selection.selected.size() > 1) ? " inventories": " inventory"), x, y, 0xFFFFFF);
         } else{
-            String firstText = "Inserting ";
+            String firstText = "Splitting ";
             int offset = fontRenderer.getStringWidth(firstText);
             RenderHelper.enableGUIStandardItemLighting();
             mc.getRenderItem().renderItemIntoGUI(held, x+offset, y-4);
             mc.getRenderItem().renderItemOverlayIntoGUI(fontRenderer, held, x+offset, y-4, null);
             fontRenderer.drawStringWithShadow(firstText, x, y, 0xFFFFFF);
-            fontRenderer.drawStringWithShadow("to " + Selection.selected.size() + ((Selection.selected.size() > 1) ? " inventories": " inventory"), x+offset+24, y, 0xFFFFFF);
+            fontRenderer.drawStringWithShadow("between " + Selection.selected.size() + ((Selection.selected.size() > 1) ? " inventories": " inventory"), x+offset+24, y, 0xFFFFFF);
             RenderHelper.disableStandardItemLighting();
         }
     }

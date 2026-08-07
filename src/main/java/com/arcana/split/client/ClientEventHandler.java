@@ -16,7 +16,7 @@ public class ClientEventHandler {
 
     @SubscribeEvent
     public static void onInput(InputEvent.KeyInputEvent e){
-        if (ClientProxy.bind.isKeyDown()) Selection.selecting = true;
+        if (ClientProxy.bind.isPressed()) Selection.selecting = true;
         else if (Selection.selecting) {
             Selection.selecting = false;
             Selection.confirm();
